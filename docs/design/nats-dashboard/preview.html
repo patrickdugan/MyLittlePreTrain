@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MyLittlePreTrain · Nats dashboard</title>
+<style>
+:root{color-scheme:light;--bg:#f1f4ee;--ink:#13251d;--soft:#516258;--line:#dbe4da;--paper:#fcfefa;--green:#116b4f;--mint:#e3f2e8;--amber:#835214;--warm:#fff4e2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,sans-serif}button,select{font:inherit;color:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #378570;outline-offset:3px}a{color:var(--green);text-underline-offset:3px}.mono,.num{font-variant-numeric:tabular-nums}.mono{font-family:ui-monospace,Consolas,monospace}
+.bar{border-bottom:1px solid var(--line);background:#fafcf8}.bar>div,main{max-width:1320px;margin:auto;padding-inline:32px}.bar>div{height:67px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-weight:760;letter-spacing:-.025em}.mark{display:grid;place-items:center;background:#174a39;color:white;border-radius:9px;width:33px;height:33px;font-size:20px}.badge,.pill{display:inline-flex;align-items:center;white-space:nowrap;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:680;background:var(--mint);color:var(--green)}.badge{background:#e9ede8;color:#405248}.dot{height:7px;width:7px;border-radius:50%;background:#6d897b;margin-right:6px}
+main{padding-block:32px 26px}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:22px}.eyebrow{text-transform:uppercase;font-size:10px;letter-spacing:.17em;font-weight:750;color:var(--green)}h1,h2,p{margin:0}h1{font-size:clamp(29px,4vw,46px);letter-spacing:-.055em;line-height:1.08;margin:6px 0}.sub,.small{color:var(--soft)}.small{font-size:12px}.selectors{display:flex;gap:8px}.selectors label{display:grid;gap:4px;color:var(--soft);font-size:11px;font-weight:650}.selectors select{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 24px 8px 9px;color:var(--ink);font-size:12px}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:15px}.metric{text-align:left;appearance:none;border:1px solid var(--line);border-radius:11px;background:var(--paper);padding:11px 13px;min-width:0}.metric[aria-pressed=true]{background:#eaf5ec;border-color:#5b9d7b;box-shadow:inset 0 0 0 1px #5b9d7b}.metric-name{display:block;font-size:12px;font-weight:700}.metric-value{display:block;font-size:25px;font-weight:730;letter-spacing:-.045em;margin:1px 0}.metric-change{font-size:11px;color:var(--soft)}.gain{color:var(--green);font-weight:720}.worse{color:var(--amber);font-weight:720}
+.grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(315px,1fr);gap:15px}.panel{border:1px solid var(--line);background:var(--paper);border-radius:13px;padding:17px;min-width:0}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}h2{font-size:17px;letter-spacing:-.028em;line-height:1.2}.plot{display:block;width:100%;height:auto}.plot text{font-family:system-ui,sans-serif;font-size:11px;fill:var(--soft)}.plot .axis{font-size:10px;font-weight:660}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:11px;margin-top:6px}.legend b{color:var(--ink)}.notice{margin-top:10px;padding:9px 10px;background:var(--warm);color:#674113;border-radius:7px;font-size:12px}.meta{margin-top:8px}.behavior .head{margin-bottom:13px}.toggle{display:inline-flex;gap:2px;background:#eef2ea;border-radius:7px;padding:3px;margin:0 0 10px}.toggle button{background:transparent;border:0;border-radius:5px;padding:4px 7px;font-size:11px;font-weight:650}.toggle button[aria-pressed=true]{background:#174a39;color:white}.outcome{display:grid;grid-template-columns:103px 1fr 49px;gap:7px;align-items:center;margin:9px 0;font-size:12px}.outcome strong{text-align:right}.track{height:8px;border-radius:20px;background:#e6eee4;overflow:hidden}.fill{height:100%;background:#7b9a89;border-radius:20px}.outcome:last-child .fill{background:#116b4f}.signal{padding:9px 10px;border-radius:7px;background:#edf3ec;margin:12px 0 0;color:#385043;font-size:12px}.signal.alert{background:var(--warm);color:#674113}
+footer{margin-top:14px;display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;color:var(--soft);font-size:11px}footer a{display:inline-block;margin-right:12px}
+@media(max-width:870px){.grid{grid-template-columns:1fr}.bar>div,main{padding-inline:21px}}@media(max-width:585px){main{padding-block:21px}.intro{align-items:flex-start;flex-direction:column}.metrics{grid-template-columns:repeat(2,1fr)}.metric:first-child{grid-column:span 2}.bar>div,main{padding-inline:13px}.head{flex-wrap:wrap}footer{display:block}footer>div{margin-bottom:5px}}
+</style></head><body>
+<header class="bar"><div><div class="brand"><span class="mark" aria-hidden="true">↳</span>MyLittlePreTrain</div><span class="badge"><i class="dot"></i>Read-only design preview</span></div></header>
+<main><section class="intro"><div><div class="eyebrow">Evaluation / Aleph-A-1B</div><h1>Nats dashboard</h1><p class="sub">Track pretraining loss. Check what actually got better.</p></div>
+<div class="selectors"><label>Baseline<select id="base" aria-label="Baseline checkpoint"></select></label><label>Compare<select id="comp" aria-label="Comparison checkpoint"></select></label></div></section>
+<div class="metrics" id="metrics" aria-label="Loss series"></div>
+<div class="grid"><section class="panel"><div class="head"><div><h2 id="chartTitle">Checkpoint trajectory</h2><p class="small">dev_panel_gold · teacher-forced loss</p></div><span class="pill">Lower is better</span></div>
+<svg id="chart" class="plot" viewBox="0 0 640 251" role="img" aria-label="Checkpoint loss over training tokens"></svg>
+<div id="legend" class="legend"></div><p id="note" class="notice" aria-live="polite"></p></section>
+<section class="panel behavior"><div class="head"><div><h2>Behavior evidence</h2><p class="small">Distillfall · separate task suite</p></div><span id="evidenceBadge" class="pill">Sealed audit</span></div>
+<div class="toggle" role="group" aria-label="Behavior comparison"><button data-view="solo" aria-pressed="true">No critters</button><button data-view="tool" aria-pressed="false">With critters</button><button data-view="negative" aria-pressed="false">Inky pilot</button></div>
+<p id="outcomeTitle" class="small">Successful tasks / 24 independent audit roots</p><div id="outcomes"></div>
+<p id="behaviorNote" class="signal" aria-live="polite"></p>
+<p class="small meta">Does not validate the pretraining checkpoint comparison.</p></section></div>
+<footer><div>Sources: <a href="https://github.com/MoralityLabAI/DataGoblin/blob/d0878d554b01d17cdba8eb3886e6697a8365254b/papers/pretraining/data/anneal_trajectory_s82_s104.json">Loss ledger ↗</a><a href="https://github.com/patrickdugan/Distillfall/blob/e89ab6fac7f06460639d4d1b86b0aed7f2ea8cf5/docs/DISTILLFALL_GOBLINMAGE_01.md">GoblinMage audit ↗</a><a href="https://github.com/patrickdugan/Distillfall/blob/1bfe3deecc81ff082327d8b8a3bc3474a3046a52/docs/DISTILLFALL_DATAOGRE_02.md">Inky pilot ↗</a></div><div>Archived receipts · no live runner connected</div></footer></main>
+<script>
+const data=[{"s":82,"p":9.094792192,"o":2.092393,"r":3.072998,"c":1.454403,"m":1.587557,"t":2.254845},{"s":84,"p":9.296118784,"o":2.096105,"r":3.085213,"c":1.456078,"m":1.579155,"t":2.264207},{"s":87,"p":9.598108672,"o":2.109843,"r":3.100009,"c":1.4722,"m":1.588308,"t":2.279089},{"s":90,"p":9.90009856,"o":2.116534,"r":3.107397,"c":1.467026,"m":1.596646,"t":2.2953},{"s":91,"p":10.000761856,"o":2.163116,"r":3.170268,"c":1.496838,"m":1.64931,"t":2.336287},{"s":94,"p":10.302751744,"o":2.088121,"r":3.058115,"c":1.438534,"m":1.60922,"t":2.246842},{"s":97,"p":10.604741632,"o":2.049093,"r":3.00123,"c":1.409532,"m":1.577227,"t":2.208608},{"s":100,"p":10.90673152,"o":2.032953,"r":2.981892,"c":1.390784,"m":1.56718,"t":2.192183},{"s":103,"p":11.208721408,"o":2.005021,"r":2.922269,"c":1.372859,"m":1.565544,"t":2.15963},{"s":104,"p":11.309384704,"o":2.003061,"r":2.917966,"c":1.373624,"m":1.562492,"t":2.158378}];
+const fields={o:'Overall',r:'Research Taste',c:'SWE',m:'OpenThoughts3',t:'Teichai'};
+const by=id=>document.getElementById(id);
+let lane='o',mode='solo';
+const value=x=>x.toFixed(4);
+const signed=x=>(x<0?'−':x>0?'+':'')+Math.abs(x).toFixed(4);
+const options=data.map(d=>'<option value="'+d.s+'">Shard '+d.s+'</option>').join('');
+by('base').innerHTML=options;by('comp').innerHTML=options;by('base').value='91';by('comp').value='104';
+by('base').addEventListener('change',render);by('comp').addEventListener('change',render);
+for(const [key,label] of Object.entries(fields)){
+  const b=document.createElement('button');
+  b.className='metric';b.id='lane-'+key;
+  b.innerHTML='<span class="metric-name">'+label+'</span><span class="metric-value num"></span><span class="metric-change num"></span>';
+  b.addEventListener('click',()=>{lane=key;render()});by('metrics').append(b);
+}
+function render(){
+ const a=data.find(d=>d.s===Number(by('base').value)),b=data.find(d=>d.s===Number(by('comp').value));
+ for(const k of Object.keys(fields)){
+   const button=by('lane-'+k),diff=b[k]-a[k],cl=diff<0?'gain':diff>0?'worse':'';
+   button.setAttribute('aria-pressed',String(k===lane));
+   button.children[1].textContent=value(b[k]);
+   button.children[2].innerHTML='<span class="'+cl+'">'+signed(diff)+'</span> nats';
+ }
+ by('chartTitle').textContent=fields[lane]+' loss by checkpoint';
+ const L=56,R=614,T=17,B=199,low=Math.min(...data.map(d=>d[lane])),high=Math.max(...data.map(d=>d[lane])),pad=(high-low)*.18||.02;
+ const min=low-pad,max=high+pad;
+ const x=p=>L+(p-data[0].p)/(data.at(-1).p-data[0].p)*(R-L);
+ const y=v=>B-(v-min)/(max-min)*(B-T);
+ const ns='http://www.w3.org/2000/svg', svg=by('chart');
+ svg.replaceChildren();
+ const add=(tag,attributes,content)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attributes))e.setAttribute(k,v);if(content!==undefined)e.textContent=content;svg.append(e);return e};
+ for(let i=0;i<5;i++){const v=min+(max-min)*i/4;add('line',{x1:L,x2:R,y1:y(v),y2:y(v),stroke:'#dce6db'});add('text',{x:L-8,y:y(v)+4,'text-anchor':'end'},v.toFixed(2))}
+ for(const p of [9.1,9.5,10,10.5,11,11.3])add('text',{x:x(p),y:B+17,'text-anchor':'middle'},p.toFixed(1));
+ add('text',{x:(L+R)/2,y:242,'text-anchor':'middle',class:'axis'},'Pretraining positions (billions)');
+ add('text',{x:13,y:104,transform:'rotate(-90 13 104)','text-anchor':'middle',class:'axis'},'Nats / scored token');
+ if(a.s!==b.s)add('rect',{x:Math.min(x(a.p),x(b.p)),y:T,width:Math.abs(x(b.p)-x(a.p)),height:B-T,fill:'#e8f2e8',opacity:'.6'});
+ for(const d of [a,b])add('line',{x1:x(d.p),x2:x(d.p),y1:T,y2:B,stroke:'#83a293','stroke-dasharray':'4 4'});
+ const points=data.map(d=>x(d.p)+','+y(d[lane])).join(' ');
+ add('polyline',{points,fill:'none',stroke:'#116b4f','stroke-width':2.6,'stroke-linejoin':'round'});
+ for(const d of data){const c=add('circle',{cx:x(d.p),cy:y(d[lane]),r:d.s===a.s||d.s===b.s?5:3,fill:d.s===b.s?'#116b4f':'#fcfefa',stroke:'#116b4f','stroke-width':1.7});const tip=document.createElementNS(ns,'title');tip.textContent='Shard '+d.s+' · '+value(d[lane])+' nats';c.append(tip)}
+ by('legend').innerHTML='<span>Baseline <b>S'+a.s+' · '+value(a[lane])+'</b></span><span>Compare <b>S'+b.s+' · '+value(b[lane])+'</b></span>';
+ const worse=Object.keys(fields).filter(k=>k!=='o'&&b[k]>a[k]).map(k=>fields[k]);
+ by('note').textContent=a.s===b.s?'Same checkpoint selected.':b.o<a.o&&worse.length?'Overall improved, but '+worse.join(', ')+' loss rose.':'Behavior transfer for this checkpoint pair: not run.';
+}
+function behavior(){
+ const buttons=document.querySelectorAll('.toggle button');for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.view===mode));
+ const neg=mode==='negative',withTools=mode==='tool',n=neg?48:24;
+ const arms=neg?[['Frozen Inky',48],['Inky LoRA',40]]:[['Frozen DG',withTools?19:6],['Ordinary SFT',withTools?19:6],['GoblinMage',withTools?19:14]];
+ by('outcomeTitle').textContent=neg?'Exact generated decisions / 48 dev roots':'Successful tasks / 24 sealed audit roots';
+ by('evidenceBadge').textContent=neg?'Dev regression':'Sealed audit';
+ by('outcomes').innerHTML=arms.map(([name,v])=>'<div class="outcome"><span>'+name+'</span><div class="track" aria-hidden="true"><div class="fill" style="width:'+v/n*100+'%"></div></div><strong class="num">'+v+'/'+n+'</strong></div>').join('');
+ by('behaviorNote').className=neg?'signal alert':'signal';
+ by('behaviorNote').textContent=neg?'Loss improved 2.1040 → 0.4364. All 8 abstention cases became wrong routes.':withTools?'At this operating point, all three arms tied with the same critters.':'GoblinMage solved 8 more tasks than either control without critters.';
+}
+document.querySelectorAll('.toggle button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.view;behavior()}));
+render();behavior();
+</script></body></html>
