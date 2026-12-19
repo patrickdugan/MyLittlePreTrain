@@ -1,0 +1,50 @@
+{
+  "schema": "mlpt.gpu_pilot_status.v1",
+  "status": "deferred_gpu_busy_and_power_capped",
+  "attempted_gpu_run": false,
+  "interrupted_other_jobs": false,
+  "cloud_compute_allocated": false,
+  "cloud_spend_usd": 0.0,
+  "gpu_name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "total_vram_mib": 16003,
+  "reason": "GOAL.md allows the brief RTX 5080 pilot if and only if the GPU is idle enough and an approved VRAMorama lease is available. Across three checks during this session, other active jobs continuously held admitted leases with sw_power_cap active.",
+  "observations": [
+    {
+      "timestamp_utc": "2026-12-19T05:59:37Z",
+      "active_lease_owner": "dg-gp-02-train",
+      "used_vram_mib": 5640,
+      "reserved_vram_mib": 9216,
+      "gpu_util_pct": 92,
+      "draw_w": 98.0,
+      "enforced_limit_w": 100.0,
+      "default_limit_w": 80.0,
+      "clock_events": ["sw_power_cap"],
+      "gpu_resets_24h": 0
+    },
+    {
+      "timestamp_utc": "2026-12-19T06:11:20Z",
+      "active_lease_owner": "dg-gp-02-eval",
+      "used_vram_mib": 2176,
+      "reserved_vram_mib": 4096,
+      "gpu_util_pct": 65,
+      "draw_w": 84.8,
+      "enforced_limit_w": 99.2,
+      "default_limit_w": 80.0,
+      "clock_events": ["sw_power_cap"],
+      "gpu_resets_24h": 0
+    },
+    {
+      "timestamp_utc": "2026-12-19T06:17:37Z",
+      "active_lease_owner": "dg-gp-02-eval",
+      "used_vram_mib": 2176,
+      "reserved_vram_mib": 4096,
+      "gpu_util_pct": 72,
+      "draw_w": 108.2,
+      "enforced_limit_w": 97.5,
+      "default_limit_w": 80.0,
+      "clock_events": ["sw_power_cap"],
+      "gpu_resets_24h": 0
+    }
+  ],
+  "next_command_when_idle": "vramorama run --vram 4096M --owner mlpt-01-5080-pilot --max-commit 92 -- python -m mlpt start --manifest runs/plans/mlpt01-5080.json"
+}
