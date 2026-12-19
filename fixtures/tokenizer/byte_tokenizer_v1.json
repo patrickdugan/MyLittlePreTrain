@@ -1,0 +1,16 @@
+{
+  "byte_offset": 0,
+  "encoding": "utf-8",
+  "license": "MIT",
+  "name": "mlpt-byte-260-v1",
+  "num_byte_tokens": 256,
+  "origin": "repo-defined deterministic UTF-8 byte tokenizer",
+  "schema": "mlpt.byte_tokenizer.v1",
+  "special_tokens": {
+    "<|bos|>": 257,
+    "<|eos|>": 258,
+    "<|pad|>": 256,
+    "<|unk|>": 259
+  },
+  "vocab_size": 260
+}

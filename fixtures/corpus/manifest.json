@@ -1,0 +1,34 @@
+{
+  "license": "MIT",
+  "redistributable": true,
+  "rights_basis": "original synthetic text generated deterministically by mlpt.fixtures",
+  "schema": "mlpt.corpus_manifest.v1",
+  "split_policy": "disjoint_source_family_before_packing",
+  "tokenizer_path": "fixtures/tokenizer/byte_tokenizer_v1.json",
+  "tokenizer_sha256": "85feaf369b66fdcfd650226f8333cf32cca0c425fd35d48ca9c75bbfa46c9c30",
+  "train_shards": [
+    {
+      "license": "MIT",
+      "path": "fixtures/corpus/train_arithmetic.jsonl",
+      "records": 48,
+      "sha256": "3f3321be22dace1ca72606d0ef5050f8c84c2d253b2bbf097f7b4543362a9bd8",
+      "source_family": "synthetic_arithmetic"
+    },
+    {
+      "license": "MIT",
+      "path": "fixtures/corpus/train_logic.jsonl",
+      "records": 48,
+      "sha256": "75f2d9585d81ef4ce2d91be77f0ceb57b54fc26d02f6ee8d94c5c1b52f7e5b80",
+      "source_family": "synthetic_logic"
+    }
+  ],
+  "val_shards": [
+    {
+      "license": "MIT",
+      "path": "fixtures/corpus/val_calendar.jsonl",
+      "records": 24,
+      "sha256": "7be105c8570c44a8dc831b3c32071dc56a9cd53b0db13f45c490f0e8ffda52c8",
+      "source_family": "synthetic_calendar"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Generated runs, checkpoints, weights, and local approvals
+runs/
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.gguf
+*.ckpt
+*.tmp-*
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+dist/
+build/
+.DS_Store
+Thumbs.db

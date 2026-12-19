@@ -1,0 +1,77 @@
+{
+  "endpoint_mode": "loopback_scripted_openai_compatible_no_cloud",
+  "goose_version": "1.53.0",
+  "out_of_band_approval": {
+    "approved_via": "human_cli",
+    "manifest_sha256": "33e40165cbad516bcd6ce8fb400f13fc7ee2e562e9f1af7cd26d7dd6b61c3038"
+  },
+  "passed": true,
+  "phase1_plan_only": {
+    "forbidden_tools_absent": true,
+    "llm_requests": 4,
+    "manifest_sha256": "33e40165cbad516bcd6ce8fb400f13fc7ee2e562e9f1af7cd26d7dd6b61c3038",
+    "offered_tools": [
+      "mlpt__compare_receipts",
+      "mlpt__inspect_status",
+      "mlpt__list_runs",
+      "mlpt__propose_plan",
+      "mlpt__show_budget",
+      "mlpt__validate_run"
+    ],
+    "plan_id": "goose-smoke-01"
+  },
+  "phase2_run_control": {
+    "counts": {
+      "checkpoint_saves": 2,
+      "corpus_unique_train_examples": 96,
+      "corpus_unique_val_examples": 24,
+      "discarded_positions_failed_attempts": 0,
+      "epoch_repeated_examples": 0,
+      "eval_events": 3,
+      "eval_positions_total": 6912,
+      "eval_prompts_total": 72,
+      "eval_supervised_tokens_total": 2016,
+      "micro_batches": 4,
+      "non_pad_positions": 581,
+      "optimizer_steps": 4,
+      "padding_tokens": 187,
+      "prompt_unsupervised_tokens": 368,
+      "replayed_tokens": 0,
+      "supervised_tokens": 213,
+      "total_positions": 768
+    },
+    "final_step": 4,
+    "last_val_nll": 4.697194644383022,
+    "latest_checkpoint_id": "step_000004_4b674ca3",
+    "llm_requests": 4,
+    "memory": {
+      "cuda_peak_allocated_mb": 0.0,
+      "cuda_peak_reserved_mb": 0.0,
+      "peak_rss_mb": 389.078
+    },
+    "model_parameters": 5181696,
+    "offered_tools": [
+      "mlpt__compare_receipts",
+      "mlpt__inspect_status",
+      "mlpt__list_runs",
+      "mlpt__propose_plan",
+      "mlpt__resume_run",
+      "mlpt__show_budget",
+      "mlpt__start_run",
+      "mlpt__stop_run",
+      "mlpt__validate_run"
+    ],
+    "status": "completed",
+    "timing_cumulative": {
+      "checkpoint_restore_s": 0.0,
+      "checkpoint_save_s": 1.9330203999998048,
+      "eval_wall_s": 7.962657400057651,
+      "host_overhead_s": 0.052686599956359714,
+      "total_wall_s": 14.042904000089038,
+      "train_wall_s": 4.0945396000752226
+    }
+  },
+  "schema": "mlpt.goose_smoke_receipt.v1",
+  "stdout_tail_phase1": "    \"metadata\": {\n        \"userVisible\": true,\n        \"agentVisible\": true,\n        \"inference\": {\n          \"provider\": \"openai\",\n          \"requestedModel\": \"scripted-mlpt-smoke\"\n        }\n      }\n    }\n  ],\n  \"metadata\": {\n    \"total_tokens\": 80,\n    \"input_tokens\": 40,\n    \"output_tokens\": 40,\n    \"cache_read_input_tokens\": 0,\n    \"cache_write_input_tokens\": 0,\n    \"status\": \"completed\"\n  }\n}",
+  "stdout_tail_phase2": "    \"metadata\": {\n        \"userVisible\": true,\n        \"agentVisible\": true,\n        \"inference\": {\n          \"provider\": \"openai\",\n          \"requestedModel\": \"scripted-mlpt-smoke\"\n        }\n      }\n    }\n  ],\n  \"metadata\": {\n    \"total_tokens\": 60,\n    \"input_tokens\": 30,\n    \"output_tokens\": 30,\n    \"cache_read_input_tokens\": 0,\n    \"cache_write_input_tokens\": 0,\n    \"status\": \"completed\"\n  }\n}"
+}
